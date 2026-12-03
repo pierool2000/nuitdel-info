@@ -36,3 +36,41 @@
 .read-the-docs {
   color: #888;
 }
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.nav a.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Mobile en portrait : on fait pivoter la page pour l'afficher en paysage */
+@media (orientation: portrait) and (max-width: 768px) {
+  .about-page {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
