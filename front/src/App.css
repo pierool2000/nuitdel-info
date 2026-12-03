@@ -53,12 +53,193 @@
   position: fixed;
   inset: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #000;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.5rem 2rem;
+  box-sizing: border-box;
+  background-color: #b65c5c;
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.about-page h2 {
+  position: absolute;
+  left: 3%;
+  top: 25%;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.about-page .date {
+  position: absolute;
+  left: 3%;
+  top: 30%;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+/* Page verte : même décor que « À propos », avec du vert autour de l'image de fond */
+.about-page--green {
+  background-color: #2f8f46;
+}
+
+/* Image « face » : au clic, change le titre puis passe à la page suivante */
+.about-face {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 40%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.about-face:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.about-face img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Conteneur d'une image à modal : sert de repère pour placer la modal à côté.
+   Sa position est donnée par chaque page (prop « position » d'InfoLogo). */
+.about-page .about-logo {
+  position: absolute;
+  width: 5%;
+  z-index: 2;
+}
+
+.about-logo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.about-logo-button:hover {
+  transform: scale(1.08);
+}
+
+.about-logo-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Zone invisible qui ferme la modal quand on clique à côté */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Modal affichée à côté du logo */
+.modal {
+  position: absolute;
+  top: 50%;
+  width: max-content;
+  max-width: 320px;
+  padding: 1.25rem 2.5rem 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #1c1c24;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.92);
+  text-align: left;
+  animation: modal-in 0.2s ease-out both;
+}
+
+/* Petite flèche qui pointe vers le logo */
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.modal--right {
+  left: calc(100% + 16px);
+  --modal-shift: -8px;
+}
+
+.modal--right::before {
+  left: -7px;
+  border-top: none;
+  border-right: none;
+}
+
+.modal--left {
+  right: calc(100% + 16px);
+  --modal-shift: 8px;
+}
+
+.modal--left::before {
+  right: -7px;
+  border-bottom: none;
+  border-left: none;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--modal-shift), -50%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+    transform: translateY(-50%);
+  }
+}
+
+.modal-text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: background 0.15s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 /* Mobile en portrait : on fait pivoter la page pour l'afficher en paysage */
@@ -72,5 +253,71 @@
     width: 100dvh;
     height: 100dvw;
     transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+/* ---------- Transitions entre les pages ----------
+   La page qui arrive entre par la droite, celle qui part sort par la gauche. */
+.page-slide {
+  position: fixed;
+  inset: 0;
+}
+
+.page-slide--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow: auto;
+  text-align: center;
+}
+
+.page-slide--enter {
+  animation: page-enter 0.5s ease-out;
+}
+
+.page-slide--leave {
+  animation: page-leave 0.5s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes page-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes page-leave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Mobile en portrait : les pages plein écran sont pivotées de 90°,
+   donc « droite » et « gauche » de la page correspondent au bas et au haut de l'écran */
+@keyframes page-enter-rotated {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes page-leave-rotated {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+  .page-slide--fullscreen.page-slide--enter {
+    animation-name: page-enter-rotated;
+  }
+
+  .page-slide--fullscreen.page-slide--leave {
+    animation-name: page-leave-rotated;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-slide--enter,
+  .page-slide--leave {
+    animation-duration: 0.01s;
   }
 }
