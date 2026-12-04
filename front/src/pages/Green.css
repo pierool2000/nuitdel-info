@@ -1,0 +1,37 @@
+/* Styles propres à la page verte (section avec la classe about-page--green).
+   Les % sont relatifs à l'image de fond (1901 × 837). */
+
+/* Robot en vie (World4_Robot.png, 581 px de large → ~30 % du fond) */
+.about-page--green .green-boss {
+  position: absolute;
+  left: 55%;
+  top: 30%;
+  width: 30%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.2s ease;
+}
+
+.about-page--green .green-boss:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+/* Robot mort (World4_RobotDead.png, 757 px de large → ~40 % du fond) */
+.about-page--green .green-boss--dead {
+  width: 40%;
+  cursor: default;
+}
+
+.about-page--green .green-boss img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Titre de la page verte */
+.about-page--green .green-title {
+  color: red;
+}

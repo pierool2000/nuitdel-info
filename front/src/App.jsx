@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
+import World2 from './pages/World2.jsx'
+import World3 from './pages/World3.jsx'
 import Green from './pages/Green.jsx'
 import './App.css'
 
 // fullscreen : page plein écran, sans barre de navigation
 const routes = {
-  '/': { label: 'Accueil', component: Home },
-  '/about': { label: 'À propos', component: About, fullscreen: true },
-  '/green': { label: 'Page verte', component: Green, fullscreen: true },
+  '/': { label: 'À propos', component: About, fullscreen: true },
+  '/1': { label: 'À propos', component: About, fullscreen: true },
+  '/2': { label: 'Monde 2', component: World2, fullscreen: true },
+  '/3': { label: 'Monde 3', component: World3, fullscreen: true },
+  '/4': { label: 'Page verte', component: Green, fullscreen: true },
 }
 
 function getPath() {

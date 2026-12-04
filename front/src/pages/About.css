@@ -1,0 +1,24 @@
+/* Positions des images art-* : uniquement sur la page « À propos »
+   (la section de cette page a la classe about-page--about). */
+.about-page--about .art-item.art-1 { left: 20%; top: 16%; display: none}
+.about-page--about .art-item.art-2 { left: 30%; top: 45%; display: none}
+.about-page--about .art-item.art-3 { left: 40%; top: 45%; }
+.about-page--about .art-item.art-4 { left: 39%; top: 14%; }
+.about-page--about .art-item.art-5 { left: 74%; top: 58%; }
+.about-page--about .art-item.art-6 { left: 61%; top: 13%; }
+.about-page--about .art-item.art-7 { left: 68%; top: 54%; }
+.about-page--about .art-item.art-8 { left: 20%; top: 65%; display: none}
+.about-page--about .art-item.art-9 { left: 30%; top: 65%; display: none}
+.about-page--about .art-item.art-10 { left: 0%; top: 65%; display: none}
+.about-page--about .art-item.art-11 { left: 47%; top: 14%; }
+.about-page--about .art-item.art-12 { left: 68%; top: 10%; }
+.about-page--about .art-item.art-13 { left: 39%; top: 65%; }
+.about-page--about .art-item.art-14 { left: 80%; top: 65%; display: none}
+.about-page--about .art-item.art-15 { left: 61%; top: 54%; }
+.about-page--about .art-item.art-16 { left: 54%; top: 13%; }
+.about-page--about .art-item.art-17 { left: 0%; top: 65%; display: none}
+.about-page--about .art-item.art-18 { left: 80%; top: 65%; display: none}
+.about-page--about .art-item.art-19 { left: 80%; top: 65%; display: none}
+.about-page--about .art-item.art-20 { left: 80%; top: 65%; display: none}
+.about-page--about .art-item.art-21 { left: 80%; top: 65%; display: none}
+.about-page--about .art-item.art-22 { left: 45%; top: 70%; width: 3%;}

@@ -57,10 +57,34 @@
   justify-content: flex-start;
   padding: 1.5rem 2rem;
   box-sizing: border-box;
-  background-color: #b65c5c;
-  background-size: contain;
-  background-position: center;
+  background-color: #000000;
+}
+
+/* Cadre de la scène : occupe toute la page, sert de repère de taille */
+.game-stage-frame {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Scène : même taille et même position que l'image de fond (comme « contain »).
+   Les images art-* sont placées dedans : leurs left/top/width en % se calculent
+   sur la largeur et la hauteur du dessin, quelle que soit la taille de l'écran.
+   --bg-ratio = largeur / hauteur de l'image de fond : lu automatiquement sur
+   l'image par GamePage.jsx (valeur ci-dessous = Background1.png, 1901 × 837). */
+.game-stage {
+  --bg-ratio: 1901 / 837;
+  --stage-w: min(100cqw, 100cqh * var(--bg-ratio));
+  --stage-h: calc(var(--stage-w) / (var(--bg-ratio)));
+  position: absolute;
+  left: calc((100cqw - var(--stage-w)) / 2);
+  top: calc((100cqh - var(--stage-h)) / 2);
+  width: var(--stage-w);
+  height: var(--stage-h);
+  background-size: 100% 100%;
   background-repeat: no-repeat;
+  pointer-events: auto;
 }
 
 .about-page h2 {
@@ -79,6 +103,24 @@
   padding: 0;
   border: none;
   text-align: left;
+}
+
+.art-item .art-4 {
+  position: absolute !important;
+  left: 3% !important;
+  top: 0% !important;
+  width: 80% !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.button-art-item-art-4	{
+  position: absolute !important;
+  left: 3% !important;
+  top: 0% !important;
+  width: 80% !important;
+  padding: 0 !important;
+  border: none !important;
 }
 
 /* Page verte : même décor que « À propos », avec du vert autour de l'image de fond */
@@ -110,15 +152,15 @@
   height: auto;
 }
 
-/* Conteneur d'une image à modal : sert de repère pour placer la modal à côté.
-   Sa position est donnée par chaque page (prop « position » d'InfoLogo). */
-.about-page .about-logo {
+/* Image cliquable qui ouvre une modal (art-*.png et images propres à une page).
+   Elle sert de repère pour placer la modal à côté. */
+.about-page .art-item {
   position: absolute;
   width: 5%;
-  z-index: 2;
+  z-index: 5;
 }
 
-.about-logo-button {
+.art-item-button {
   display: block;
   width: 100%;
   padding: 0;
@@ -128,26 +170,38 @@
   transition: transform 0.2s ease;
 }
 
-.about-logo-button:hover {
+.art-item-button:hover {
   transform: scale(1.08);
 }
 
-.about-logo-button img {
+.art-item-button img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-/* Zone invisible qui ferme la modal quand on clique à côté */
+/* Position de chaque image art-*.png (classe = nom du fichier).
+   Les % sont relatifs à l'image de fond : left/width sur sa largeur,
+   top/height sur sa hauteur. Tu peux changer la taille d'une image avec width. */
+
+
+/* Zone invisible qui ferme la modal quand on clique à côté (toute la page) */
 .modal-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 999;
+}
+
+/* Image dont la modal est ouverte : passe au-dessus de tout le reste
+   (la modal est dans l'image, elle ne peut pas dépasser son z-index) */
+.about-page .art-item--open {
+  z-index: 1000;
 }
 
 /* Modal affichée à côté du logo */
 .modal {
   position: absolute;
+  z-index: 1000;
   top: 50%;
   width: max-content;
   max-width: 320px;
@@ -320,4 +374,13 @@
   .page-slide--leave {
     animation-duration: 0.01s;
   }
+}
+
+/* Pages d'image seule (monde 2, monde 3) : un appui n'importe où passe à la suite */
+.skip-page {
+  cursor: pointer;
+}
+
+.skip-page:focus {
+  outline: none;
 }
